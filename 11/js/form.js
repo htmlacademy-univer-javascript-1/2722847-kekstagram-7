@@ -27,8 +27,11 @@ const pristine = new Pristine(uploadForm, {
 const getHashtags = (value) => value.trim().split(/\s+/).filter(Boolean);
 
 const hasValidHashtags = (value) => {
-  const hashtags = getHashtags(value);
+  if (!value.trim()) {
+    return true;
+  }
 
+  const hashtags = getHashtags(value);
   const hashtagPattern = new RegExp(
     `^#[A-Za-zА-Яа-яЁё0-9]{1,${MAX_HASHTAG_LENGTH - 1}}$`
   );
@@ -59,13 +62,13 @@ pristine.addValidator(
 pristine.addValidator(
   hashtagsField,
   hasValidHashtagsCount,
-  'Нельзя указать больше пяти хештегов.'
+  'Нельзя указать больше пяти хэштегов.'
 );
 
 pristine.addValidator(
   hashtagsField,
   hasUniqueHashtags,
-  'Один и тот же хештег нельзя использовать дважды.'
+  'Один и тот же хэштег нельзя использовать дважды.'
 );
 
 pristine.addValidator(
@@ -137,3 +140,4 @@ uploadForm.addEventListener('submit', (evt) => {
     evt.preventDefault();
   }
 });
+
