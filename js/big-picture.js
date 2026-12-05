@@ -1,12 +1,13 @@
 const bigPicture = document.querySelector('.big-picture');
 const bigPictureImg = bigPicture.querySelector('.big-picture__img img');
-const likesCount = bigPicture.querySelector('.likes-count');
-const commentsCount = bigPicture.querySelector('.comments-count');
+const likesCount = bigPicture.querySelector('.social__likes-count');
+const commentsCount = bigPicture.querySelector('.social__comment-total-count');
 const socialComments = bigPicture.querySelector('.social__comments');
 const socialCaption = bigPicture.querySelector('.social__caption');
 
-const commentCount = bigPicture.querySelector('.social__comment-count');
-const commentsLoader = bigPicture.querySelector('.comments-loader');
+const commentShownCount = bigPicture.querySelector('.social__comment-shown-count');
+const commentTotalCount = bigPicture.querySelector('.social__comment-total-count');
+const commentsLoader = bigPicture.querySelector('.social__comments-loader');
 const closeButton = bigPicture.querySelector('.big-picture__cancel');
 
 const COMMENTS_PER_PORTION = 5;
@@ -49,10 +50,13 @@ const renderComments = () => {
 
   shownCommentsCount += nextComments.length;
 
-  commentCount.innerHTML = `${shownCommentsCount} из <span class="comments-count">${currentComments.length}</span> комментариев`;
+  commentShownCount.textContent = shownCommentsCount;
+  commentTotalCount.textContent = currentComments.length;
 
   if (shownCommentsCount >= currentComments.length) {
     commentsLoader.classList.add('hidden');
+  } else {
+    commentsLoader.classList.remove('hidden');
   }
 };
 
@@ -85,10 +89,8 @@ const openBigPicture = (photo) => {
   currentComments = photo.comments;
   shownCommentsCount = 0;
 
-  commentCount.classList.remove('hidden');
   commentsLoader.classList.remove('hidden');
-
-  renderComments();
+  commentShownCount.textContent = '0';
 
   document.body.classList.add('modal-open');
 
@@ -96,7 +98,6 @@ const openBigPicture = (photo) => {
 };
 
 closeButton.addEventListener('click', closeBigPicture);
-
 commentsLoader.addEventListener('click', renderComments);
 
 export { openBigPicture };
