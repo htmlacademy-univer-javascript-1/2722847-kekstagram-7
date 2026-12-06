@@ -1,3 +1,4 @@
+import { resetScaleAndEffects } from './scale-and-effects.js';
 const uploadForm = document.querySelector('.img-upload__form');
 const fileInput = uploadForm.querySelector('.img-upload__input');
 const uploadOverlay = uploadForm.querySelector('.img-upload__overlay');
@@ -5,11 +6,6 @@ const cancelButton = uploadForm.querySelector('.img-upload__cancel');
 
 const hashtagsField = uploadForm.querySelector('.text__hashtags');
 const descriptionField = uploadForm.querySelector('.text__description');
-
-const scaleField = uploadForm.querySelector('.scale__control--value');
-const previewImage = uploadForm.querySelector('.img-upload__preview img');
-const effectNone = uploadForm.querySelector('#effect-none');
-const effectLevel = uploadForm.querySelector('.effect-level__value');
 
 const MAX_HASHTAGS_COUNT = 5;
 const MAX_HASHTAG_LENGTH = 20;
@@ -84,15 +80,10 @@ const resetForm = () => {
   hashtagsField.value = '';
   descriptionField.value = '';
 
-  scaleField.value = '100%';
-  previewImage.style.transform = 'scale(1)';
-  previewImage.style.filter = '';
-
-  effectNone.checked = true;
-  effectLevel.value = '';
-
+  resetScaleAndEffects();
   pristine.reset();
 };
+
 
 const closeUploadForm = () => {
   uploadOverlay.classList.add('hidden');
