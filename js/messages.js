@@ -1,13 +1,15 @@
 import { isEscapeKey } from './util.js';
 
 const ALERT_SHOW_TIME = 5000;
+const MESSAGE_Z_INDEX = '1000';
 
 const successTemplate = document.querySelector('#success').content.querySelector('.success');
 const errorTemplate = document.querySelector('#error').content.querySelector('.error');
 
 const showAlert = (message) => {
   const alertContainer = document.createElement('div');
-  alertContainer.style.zIndex = '100';
+  alertContainer.classList.add('data-error');
+  alertContainer.style.zIndex = MESSAGE_Z_INDEX;
   alertContainer.style.position = 'fixed';
   alertContainer.style.left = '0';
   alertContainer.style.top = '0';
@@ -28,6 +30,7 @@ const showAlert = (message) => {
 
 const showMessage = (template, closeButtonSelector) => {
   const messageElement = template.cloneNode(true);
+  messageElement.style.zIndex = MESSAGE_Z_INDEX;
   const closeButton = messageElement.querySelector(closeButtonSelector);
 
   const onDocumentKeydown = (evt) => {
